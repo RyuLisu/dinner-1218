@@ -175,6 +175,8 @@ section{padding:44px 0;border-top:1px solid var(--line)}
 .pick{font-size:12.5px;color:var(--wine);font-weight:700;margin-left:6px}
 .info{font-size:13px;color:var(--sub);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .note{font-size:13px;color:var(--sub);text-align:center;margin:14px 0 0}
+.trip{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--sub)}
+.trip b{color:var(--ink);font-weight:500}
 </style>
 <section>
   <h2>어디로 갈까?</h2>
@@ -262,23 +264,19 @@ const FORM = {id:"1FAIpQLSf5bS6FcV1tSwEkr4wLmSGxZDQwDPiVUPYpidwO5-jdYZ2Bcg", pic
 const CHECKED_AT = "12월 11일 기준";
 // st: ok 예약 가능 / no 18일 마감 / tel 전화 예약 / ? 확인 전
 const MAIN = [
-  {n:"더담우R", a:"영등포", c:"한우 오마카세", d:"암소 한우 코스 + 사시미. 룸·바 좌석, 콜키지 1병 무료", st:"ok", t:"19:30 · 20:00", img:"hanwoo"},
-  {n:"스시서정", a:"영등포", c:"스시 오마카세", d:"리뷰 3천 건이 넘는 스시 오마카세", st:"ok", t:"20:00", img:"sushi"},
-  {n:"스시히비", a:"영등포", c:"스시 오마카세", d:"스시로드 TOP100. 셰프와 대화하는 카운터석", st:"ok", t:"20:00", img:"sushi"},
-  {n:"스시비쇼쿠", a:"구로", c:"스시 오마카세", d:"구로 평점 상위 스시 오마카세", st:"ok", t:"19:00 · 19:30", img:"sushi"},
-  {n:"행복 한 점", a:"구로", c:"스시 오마카세", d:"구로 인기 스시 오마카세", st:"ok", t:"20:00", img:"sushi"},
-  {n:"베르데 VERDE", a:"문래", c:"이탈리안", d:"낮엔 브런치, 밤엔 분위기 있는 디너 펍", st:"ok", t:"19:00 ~ 20:30", img:"pasta"}
+  {n:"더담우R", a:"영등포", c:"한우 오마카세", d:"암소 한우 코스 + 사시미. 룸·바 좌석, 콜키지 1병 무료", st:"ok", t:"19:30 · 20:00", img:"hanwoo", go:"대중교통 36분 · 자동차 24분"},
+  {n:"스시서정", a:"영등포", c:"스시 오마카세", d:"리뷰 3천 건이 넘는 스시 오마카세", st:"ok", t:"20:00", img:"sushi", go:"대중교통 32분 · 자동차 24분"},
+  {n:"스시비쇼쿠", a:"구로", c:"스시 오마카세", d:"구로 평점 상위 스시 오마카세", st:"ok", t:"19:00 · 19:30", img:"sushi", go:"대중교통 15분 · 자동차 7분"}
 ];
 const TOP = [
-  {n:"메이필드호텔 캐슬테라스", a:"강서", c:"호텔 해산물 뷔페", d:"대게찜 · 대하 소금구이 · 제철 사시미 · 양갈비. 넓은 테이블 간격, 조용한 분위기", st:"ok", t:"19:00 · 19:30 · 20:00", img:"buffet"},
-  {n:"모도우 여의도점", a:"여의도", c:"한우 코스", d:"단독 룸 한우 코스. 시그니처 코스에 전복 · 새우튀김 포함", st:"ok", t:"19:00 · 19:30 · 20:00", img:"hanwoo"},
-  {n:"우아라 여의도점", a:"여의도", c:"해산물 + 숙성 한우", d:"개별 룸. 해산물 + 숙성 한우 코스, 개인 화로 구이", st:"ok", t:"19:00 · 19:30", img:"grill"},
-  {n:"동화고옥 여의도점", a:"여의도", c:"한식 코스", d:"개별 룸에서 먹는 한식 코스", st:"ok", t:"19:00 · 19:30", img:"hansik"}
+  {n:"모도우 여의도점", a:"여의도", c:"한우 코스", d:"단독 룸 한우 코스. 시그니처 코스에 전복 · 새우튀김 포함", st:"ok", t:"19:00 · 19:30 · 20:00", img:"hanwoo", go:"대중교통 35분 · 자동차 29분"},
+  {n:"우아라 여의도점", a:"여의도", c:"해산물 + 숙성 한우", d:"개별 룸. 해산물 + 숙성 한우 코스, 개인 화로 구이", st:"ok", t:"19:00 · 19:30", img:"grill", go:"대중교통 34분 · 자동차 29분"},
+  {n:"동화고옥 여의도점", a:"여의도", c:"한식 코스", d:"개별 룸에서 먹는 한식 코스", st:"ok", t:"19:00 · 19:30", img:"hansik", go:"대중교통 32분 · 자동차 29분"}
 ];
 // 마감이지만 빈자리 알림 걸어 둔 곳
 const WAIT = [
-  {n:"크랩52", a:"삼성동", c:"대게·랍스터 뷔페", d:"트레이드타워 52층. 대게 · 랍스터 뷔페", st:"wait", img:"crab52"},
-  {n:"바이킹스워프 영등포타임스퀘어점", a:"영등포", c:"해산물 뷔페", d:"랍스터 · 해산물 뷔페", st:"wait", img:"seafood"}
+  {n:"크랩52", a:"삼성동", c:"대게·랍스터 뷔페", d:"트레이드타워 52층. 대게 · 랍스터 뷔페", st:"wait", img:"crab52", go:"대중교통 59분 · 자동차 1시간 6분"},
+  {n:"바이킹스워프 영등포타임스퀘어점", a:"영등포", c:"해산물 뷔페", d:"랍스터 · 해산물 뷔페", st:"wait", img:"seafood", go:"대중교통 28분 · 자동차 24분"}
 ];
 const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const map = n => "https://map.naver.com/p/search/" + encodeURIComponent(n);
@@ -301,13 +299,14 @@ const card = r=>{
     <div class="body"><div class="top"><div><div class="nm">${esc(r.n)}</div><div class="meta">${esc(r.a)} · ${esc(r.c)}</div></div><span class="chk"></span></div>
     <div class="ds">${esc(r.d)}</div>
     <div class="foot"><span><span class="st ${stCls[r.st]}">${r.t ? esc(r.t)+" 예약 가능" : stTxt[r.st]}</span>${r.pick&&!off?'<span class="pick">이수 추천</span>':""}</span>
-    <a class="info" href="${map(r.n)}" target="_blank" rel="noopener">매장 정보 보기</a></div></div>
+    <a class="info" href="${map(r.n)}" target="_blank" rel="noopener">매장 정보 보기</a></div>
+    ${r.go ? `<div class="trip"><span>퍼블릭 가산에서</span><b>${esc(r.go)}</b></div>` : ""}</div>
   </label>`;
 };
 document.getElementById("list").innerHTML = MAIN.map(card).join("");
 document.getElementById("top").innerHTML = TOP.map(card).join("");
 document.getElementById("wait").innerHTML = WAIT.map(card).join("");
-document.getElementById("checked").textContent = `예약 현황: 캐치테이블 ${CHECKED_AT} · 변동 가능`;
+document.getElementById("checked").textContent = `예약 현황: 캐치테이블 ${CHECKED_AT} · 이동 시간: 카카오맵 · 변동 가능`;
 
 
 let choice = "";
